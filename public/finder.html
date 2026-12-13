@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Coordinate Finder</title>
+    <style>
+      body { margin: 0; font-family: Arial, sans-serif; }
+      #info { position: sticky; top: 0; background: #222; color: #0f0;
+              padding: 10px; font-size: 20px; z-index: 5; }
+      #wrap { position: relative; max-width: 1600px; margin: 0 auto; line-height: 0; }
+      img { width: 100%; display: block; cursor: crosshair; }
+      #dot { position: absolute; width: 14px; height: 14px; background: red;
+             border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="info">Click the CENTER of a character</div>
+    <div id="wrap">
+      <img id="img" src="/images/scene.jpg" alt="scene" />
+      <div id="dot"></div>
+    </div>
+    <script>
+      const img = document.getElementById("img");
+      const dot = document.getElementById("dot");
+      const info = document.getElementById("info");
+
+      img.addEventListener("click", (e) => {
+        const r = img.getBoundingClientRect();
+        const x = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+        const y = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+        dot.style.left = x + "%";
+        dot.style.top = y + "%";
+        info.textContent = "x: " + x + "   y: " + y;
+      });
+    </script>
+  </body>
+</html>
