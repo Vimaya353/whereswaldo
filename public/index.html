@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where's Waldo?</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="left">
+        <h1>Where's Waldo?</h1>
+        <div id="timer">0.0s</div>
+        <button id="restart" type="button">Restart</button>
+      </div>
+
+      <ul id="character-list"></ul>
+
+      <div id="message" role="status"></div>
+    </header>
+
+    <main>
+      <div id="photo-wrapper">
+        <img id="photo" src="/images/scene.jpg" alt="Find the hidden characters" />
+        <div id="target-box" hidden>
+          <div id="menu"></div>
+        </div>
+      </div>
+
+      <section id="scoreboard">
+        <h2>High Scores</h2>
+        <ol id="scores"></ol>
+      </section>
+    </main>
+
+    <dialog id="end-dialog">
+      <h2>You found everyone! 🎉</h2>
+      <p>Your time: <strong id="final-time"></strong></p>
+      <form id="score-form">
+        <label for="player-name">Enter your name for the high scores:</label>
+        <input id="player-name" maxlength="20" required />
+        <button type="submit">Save score</button>
+        <p id="score-error" class="error"></p>
+      </form>
+      <button id="close-dialog" type="button">Close</button>
+    </dialog>
+
+    <script src="/game.js"></script>
+  </body>
+</html>
